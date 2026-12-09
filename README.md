@@ -120,9 +120,23 @@ curl -fsSL \
   -o "$rules_dir/research-foundation.md"
 ```
 
+### DeepSeek Harness (DSH)
+
+本仓库同时提供标准 DSH Cordis Bundle 入口（[package.json](package.json)、[dsh/cordis.patch.yml](dsh/cordis.patch.yml)、[dsh/index.mjs](dsh/index.mjs)，零外部运行时依赖）：
+
+```bash
+# 从 GitHub 安装到指定 profile（例如 web / headless / 自定义 profile）
+dsh plugin --profile <name> add github:DearCaat/research-foundation-skills
+
+# 或从本地克隆目录安装
+dsh plugin --profile <name> add /path/to/research-foundation-skills
+```
+
+激活后，DSH 启动时会通过 `ctx.systemPrompt` 注入常驻原则（主会话与 subagent 共用），在 subagent 会话（`origin === 'subagent'`）首次进入推理步时一次性追加 [principles/foundation-subagent.md](principles/foundation-subagent.md)，并通过 `ctx.skills` 注册全部 9 个过程 skill（保留 `handoff` 与 `red-teaming` 的 `disable-model-invocation: true`）。
+
 ### 更新
 
-发布新版本：bump 两个 `plugin.json`（`.claude-plugin/` 与 `.codex-plugin/`）的 `version` 并推送到 `main`。已安装用户执行：
+发布新版本：同步 bump 各 `plugin.json`（`.claude-plugin/`、`.codex-plugin/`、`.antigravity-plugin/`）与 `package.json` 的 `version` 并推送到 `main`。已安装用户执行：
 
 ```bash
 # Claude Code
@@ -132,6 +146,9 @@ claude plugin update research-foundation@dearcat
 # Codex
 codex plugin marketplace upgrade dearcat
 codex plugin add research-foundation@dearcat
+
+# DeepSeek Harness (DSH)
+dsh plugin --profile <name> update @dearcat/research-foundation
 
 # Grok Build（中文默认版）
 grok plugin marketplace update DearCaat/research-foundation-skills

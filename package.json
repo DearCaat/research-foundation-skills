@@ -1,0 +1,34 @@
+{
+  "name": "@dearcat/research-foundation",
+  "version": "0.8.0",
+  "description": "科研基建插件：哲学级过程 skill（grounding / debugging / brainstorming / grilling / red-teaming / executing-plans / handoff / writing-skills / delegating）+ 常驻原则页。",
+  "license": "MIT",
+  "homepage": "https://github.com/DearCaat/research-foundation-skills",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/DearCaat/research-foundation-skills.git"
+  },
+  "type": "module",
+  "engines": {
+    "dsh": ">=0.2.0"
+  },
+  "main": "./dsh/index.mjs",
+  "exports": {
+    ".": "./dsh/index.mjs",
+    "./cordis.patch.yml": "./dsh/cordis.patch.yml",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dsh/",
+    "principles/",
+    "skills/"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./dsh/cordis.patch.yml"
+    }
+  },
+  "scripts": {
+    "test": "node --test dsh/index.test.mjs"
+  }
+}
